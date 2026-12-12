@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}لوحة التحكم{% endblock %}
+{% block content %}
+<h1 class="page-title">أهلاً {{ user.name }}</h1>
+
+<section class="stats">
+  <div class="glass card stat"><b>{{ stats.total }}</b><span>محاضرة</span></div>
+  <div class="glass card stat"><b>{{ stats.done }}</b><span>ملخص جاهز</span></div>
+  <div class="glass card stat"><b>{{ stats.views }}</b><span>مشاهدة من الطلاب</span></div>
+</section>
+
+<section class="glass card">
+  <h2>محاضرة جديدة</h2>
+  <form action="{{ url_for('lecture_create') }}" method="post" class="form inline-form">
+    <label>عنوان المحاضرة<input name="title" required maxlength="200"></label>
+    <label>اسم المادة<input name="subject" required maxlength="150"></label>
+    <button class="btn" type="submit">إنشاء وبدء التسجيل</button>
+  </form>
+</section>
+
+<h2 class="section-title">محاضراتي</h2>
+{% if not lectures %}
+  <div class="glass card empty">
+    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    <h3>لا توجد محاضرات بعد</h3>
+    <p>أول محاضرة تحتاج عنواناً واسم مادة فقط، والباقي علينا.</p>
+    <a class="btn" href="#" onclick="document.querySelector('[name=title]').focus();return false">أنشئ محاضرتك الأولى</a>
+  </div>
+{% else %}
+<section class="grid">
+  {% for l in lectures %}
+  <article class="glass card lec">
+    <div class="lec-top">
+      <h3>{{ l.title }}</h3>
+      <span class="badge {{ l.status }}">{{ {'new':'بلا تسجيل','transcribed':'قيد التلخيص','done':'جاهزة'}[l.status] }}</span>
+    </div>
+    <p class="muted">{{ l.subject }} · {{ l.created_at.strftime('%Y-%m-%d') }} · {{ l.views or 0 }} مشاهدة</p>
+    <div class="code-row">
+      <code class="code" dir="ltr">{{ l.code }}</code>
+      <button class="btn btn-sm btn-ghost" type="button" data-copy="{{ l.code }}">نسخ الرمز</button>
+      <button class="btn btn-sm btn-ghost" type="button" data-copy="{{ url_for('student_summary', code=l.code, _external=True) }}">نسخ رابط الطالب</button>
+    </div>
+    <div class="row">
+      <a class="btn btn-sm" href="{{ url_for('lecture_record', lecture_id=l.id) }}">{{ 'إعادة التسجيل' if l.status != 'new' else 'تسجيل' }}</a>
+      {% if l.status == 'done' %}<a class="btn btn-sm btn-ghost" href="{{ url_for('lecture_summary', lecture_id=l.id) }}">الملخص</a>{% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}
