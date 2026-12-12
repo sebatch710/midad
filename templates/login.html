@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}دخول الدكتور{% endblock %}
+{% block content %}
+<section class="glass card auth">
+  <h1>دخول الدكتور</h1>
+  <form method="post" class="form">
+    <label>البريد الإلكتروني<input type="email" name="email" required autocomplete="email" dir="ltr"></label>
+    <label>كلمة المرور<input type="password" name="password" required autocomplete="current-password" dir="ltr"></label>
+    <button class="btn btn-block" type="submit">دخول</button>
+  </form>
+  <p class="muted center">ليس لديك حساب؟ <a href="{{ url_for('register') }}">أنشئ حساباً</a></p>
+</section>
+{% endblock %}
