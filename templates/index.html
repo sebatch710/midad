@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}الرئيسية{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>من صوت المحاضرة<br>إلى ملخص جاهز للمذاكرة</h1>
+  <p>الدكتور يسجّل محاضرته من المتصفح، ومِداد يفرّغها ويلخّصها بالعربية مع الإبقاء على المصطلحات الإنجليزية.</p>
+</section>
+
+<section class="paths">
+  <article class="glass card path">
+    <h2>أنا دكتور</h2>
+    <p>أنشئ محاضرة، سجّل صوتك، وشارك رمز الدخول مع طلابك.</p>
+    <div class="row">
+      <a class="btn" href="{{ url_for('login') }}">تسجيل الدخول</a>
+      <a class="btn btn-ghost" href="{{ url_for('register') }}">حساب جديد</a>
+    </div>
+  </article>
+
+  <article class="glass card path">
+    <h2>أنا طالب</h2>
+    <p>اكتب الرمز الذي أعطاك إياه الدكتور لتقرأ الملخص. لا حاجة لحساب.</p>
+    <form action="{{ url_for('student_join') }}" method="post" class="code-form">
+      <input class="code-input" name="code" maxlength="6" placeholder="A7K2QX" autocomplete="off"
+             autocapitalize="characters" spellcheck="false" required aria-label="رمز المحاضرة">
+      <button class="btn" type="submit">عرض الملخص</button>
+    </form>
+  </article>
+</section>
+{% endblock %}
